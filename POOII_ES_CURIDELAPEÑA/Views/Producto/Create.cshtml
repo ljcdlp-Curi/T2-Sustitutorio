@@ -1,0 +1,101 @@
+﻿@model POOII_ES_CURIDELAPEÑA.Models.Producto
+
+@{
+    ViewData["Title"] = "Agregar Producto";
+    var categorias = ViewBag.Categorias as List<POOII_ES_CURIDELAPEÑA.Models.Categoria>;
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-primary bg-gradient text-white text-center py-3 rounded-top-4">
+                    <h4 class="mb-0 fw-semibold">
+                        <i class="bi bi-plus-square me-2"></i> Agregar Nuevo Producto
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (ViewBag.Mensaje != null)
+                    {
+                        <div class="alert alert-@ViewBag.TipoMensaje alert-dismissible fade show text-center" role="alert" id="mensajeAlerta">
+                            @ViewBag.Mensaje
+                        </div>
+                    }
+
+                      
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="All" class="alert alert-danger py-2"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label fw-semibold"></label>
+                            <input asp-for="Nombre" class="form-control rounded-3" />
+                            <span asp-validation-for="Nombre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Precio" class="form-label fw-semibold"></label>
+                            <input asp-for="Precio" class="form-control rounded-3" type="number" step="0.01" />
+                            <span asp-validation-for="Precio" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Stock" class="form-label fw-semibold"></label>
+                            <input asp-for="Stock" class="form-control rounded-3" type="number" step="0.01" />
+                            <span asp-validation-for="Stock" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="IdCategoria" class="form-label fw-semibold">Categoría</label>
+                            <select asp-for="IdCategoria" class="form-select rounded-3">
+                                <option value="">Seleccione una categoría</option>
+                                @if (categorias != null)
+                                {
+                                    @foreach (var cat in categorias)
+                                    {
+                                        <option value="@cat.IdCategoria">@cat.Nombre</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="IdCategoria" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-end">
+                            <button type="submit" class="btn btn-success px-4 rounded-pill">
+                                <i class="bi bi-check-circle me-1"></i> Agregar
+                            </button>
+
+                            <a asp-action="Index" class="btn btn-secondary px-4 rounded-pill">
+                                <i class="bi bi-arrow-left me-1"></i> Retornar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            var alerta = $('#mensajeAlerta');
+            if (alerta.length) {
+                setTimeout(function() {
+                    alerta.fadeOut('slow');
+                }, 5000);
+            }
+        });
+    </script>
+}

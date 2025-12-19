@@ -1,0 +1,93 @@
+﻿@model POOII_ES_CURIDELAPEÑA.Models.Producto
+
+@{
+    ViewData["Title"] = "Agregar Producto";
+    var categorias = ViewBag.Categorias as List<POOII_ES_CURIDELAPEÑA.Models.Categoria>;
+}
+
+<div class="container mt-4">
+    <h2>Actualizar Producto</h2>
+    <hr />
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="alert alert-@ViewBag.TipoMensaje alert-dismissible fade show" role="alert" id="mensajeAlerta">
+            @ViewBag.Mensaje
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit" method="post" id="formActualizar">
+                <input type="hidden" asp-for="IdProducto" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Precio" class="form-label"></label>
+                    <input asp-for="Precio" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="Precio" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Stock" class="form-label fw-semibold"></label>
+                    <input asp-for="Stock" class="form-control rounded-3" type="number" step="0.01" />
+                    <span asp-validation-for="Stock" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="IdCategoria" class="form-label">Categoría</label>
+                    <select asp-for="IdCategoria" class="form-select">
+                        <option value="">Seleccione una categoría</option>
+                        @if (categorias != null)
+                        {
+                            @foreach (var cat in categorias)
+                            {
+                                <option value="@cat.IdCategoria" selected="@(cat.IdCategoria == Model.IdCategoria)">
+                                    @cat.Nombre
+                                </option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="IdCategoria" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <button type="button" class="btn btn-primary" onclick="confirmarActualizacion()">
+                        <i class="bi bi-save"></i> Actualizar
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retornar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            var alerta = $('#mensajeAlerta');
+            if (alerta.length && alerta.hasClass('alert-success')) {
+                setTimeout(function() {
+                    alerta.fadeOut('slow');
+                }, 3000);
+            }
+        });
+
+        function confirmarActualizacion() {
+            if (confirm('¿Está seguro que desea actualizar este registro?')) {
+                document.getElementById('formActualizar').submit();
+            }
+        }
+    </script>
+}
